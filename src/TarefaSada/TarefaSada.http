@@ -1,0 +1,44 @@
+@baseUrl = http://localhost:5080
+@tarefaId = 1
+
+###
+POST {{baseUrl}}/api/tarefas
+Content-Type: application/json
+
+{
+  "titulo": "Tarefa 1",
+  "descricao": "Descrição da tarefa",
+  "dataVencimento": "2026-12-20",
+  "status": "Pendente"
+}
+
+###
+GET {{baseUrl}}/api/tarefas
+
+###
+GET {{baseUrl}}/api/tarefas?status=Pendente&dataVencimento=2026-12-20&busca=tarefa
+
+###
+GET {{baseUrl}}/api/tarefas/{{tarefaId}}
+
+###
+PUT {{baseUrl}}/api/tarefas/{{tarefaId}}
+Content-Type: application/json
+
+{
+  "titulo": "Tarefa 1",
+  "descricao": "Revisão finalizada",
+  "dataVencimento": "2026-12-20",
+  "status": "Concluida"
+}
+
+###
+DELETE {{baseUrl}}/api/tarefas/{{tarefaId}}
+
+###
+POST {{baseUrl}}/api/tarefas
+Content-Type: application/json
+
+{
+  "titulo": "   "
+}

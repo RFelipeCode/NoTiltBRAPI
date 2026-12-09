@@ -1,0 +1,29 @@
+name: Build e testes
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restaurar dependências
+        run: dotnet restore TarefaSada.sln
+      - name: Compilar
+        run: dotnet build TarefaSada.sln --configuration Release --no-restore
+      - name: Executar testes
+        run: dotnet test TarefaSada.sln --configuration Release --no-build --logger trx --results-directory TestResults
+      - name: Guardar resultados
+        uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: resultados-dos-testes
+          path: TestResults/*.trx
